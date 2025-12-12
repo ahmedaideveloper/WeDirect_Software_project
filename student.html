@@ -1244,7 +1244,7 @@ $(document).on("click", ".take_exam", function() {
 
     let desired_course_questions=find_course(title).questions;
     for(let i=0;i<3;i++){
-      $(.exam #q${i + 1} p).text(desired_course_questions[i].question);
+      $('.exam #q${i + 1} p').text(desired_course_questions[i].question);
     }
 })
 
