@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+
+</head>
+<style>
+    .navbar{
+display:flex;
+flex-direction:row;
+width:100%;
+background-color:#3B82F6;
+}
+.cell{
+    color:#FACC15;
+    font-size:2.3rem;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+   padding-left:60px;
+   padding-right:60px;
+}
+.cell:hover{
+    background-color:#012b70;
+    border: white solid 5px;
+    cursor:pointer;
+}
+body{
+    background-color:#111827;
+    margin:0;
+}
+.logo-font{
+      font-family: 'Merriweather', serif;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+.sec-2{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:100%;
+    margin-top:70px;
+}
+.info-box{
+    width:35%;
+    height:65vh;
+    background-color:#d8d8d8;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+     font-size:4rem;
+    font-family: 'Lato', sans-serif;
+}
+h1{
+    font-size:4.5rem;
+    text-align:center;
+    margin-top:60px;
+    margin-bottom:0;
+}
+.rec{
+    width:40%;
+    margin-left:30%;
+    margin-right:30%;
+    height:10px;
+    border-radius:20px;
+    background-color:#FACC15;
+}
+.student-container {
+  display: flex;            
+  height: 100vh;            
+}
+
+.sidebar {
+  width: 250px;
+  height: 100vh;                  
+  background-color: #0B1531;      
+  color: #FFFFFF;                  
+  padding: 30px 20px;             
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+
+.sidebar h2 {
+  font-family: 'Merriweather', serif; 
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 40px;            
+  color: #FACC15;                 
+}
+
+.sidebar .EduPortal {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;                     
+}
+
+.sidebar .menu-item {
+  font-family: 'Lato', sans-serif; 
+  font-size: 1.5rem;
+  font-weight: 500;
+  padding: 10px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+
+.sidebar .menu-item:hover {
+  background-color: #3B82F6;      
+  color: #FFFFFF;
+}
+
+
+.sidebar .menu-item.active {
+  background-color: #2563EB;      
+  color: #FFFFFF;
+}
+
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column; /* so header + grid stack vertically */
+  background-color: #E0F2FE;
+  padding: 30px;
+}
+.main-content h2 {
+  font-family: 'Merriweather', serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #1E293B; 
+  margin-bottom: 10px; 
+}
+.main-content h3 {
+  font-family: 'Lato', sans-serif;
+  font-size: 1.6rem;
+  font-weight: 500;
+  color: #3B82F6; 
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+.stu-content {
+  display: flex;
+  gap: 20px; 
+}
+
+.stu-data {
+  flex: 1;
+  background-color: #ffffff; 
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1); 
+}
+.content-section {
+  display: none; 
+}
+
+.content-section.active {
+  display: block; 
+}
+.course-grid{
+    display: grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap: 20px; 
+  overflow-y: auto;  
+   flex:1;                                   
+  /* padding: 20px; */
+}
+.course-card {
+  background-color: #F0F9FF;; 
+  border-radius: 10px;          
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1); 
+ height: 300px;               
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+.course-card:hover {
+  transform: translateY(-5px);      
+  box-shadow: 0 8px 16px rgba(0,0,0,0.2); 
+  background-color: #BFDBFE;        
+}
+.course-image {
+  width: 100%;
+  height:120px;
+  background-image: url('your-image.jpg');
+  background-size: cover;       
+  background-position: center;  
+  border-radius: 10px 10px 0 0; 
+  background-color:blue;
+}
+.course-card .course-data-bar {
+  display: flex;
+  justify-content: space-between; /* align left */
+  align-items: center;
+  gap: 10px;
+  padding: 10px 15px;
+  background-color: #E0F2FE;  /* slightly darker than card for separation */
+  font-family: 'Lato', sans-serif;
+  font-size: 0.85rem;
+  color: #1E293B;             /* dark text */
+  border-bottom: 1px solid #CBD5E1;
+  border-radius: 0;
+}
+.course-card h4 {
+  font-family: 'Merriweather', serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #1E293B;
+  margin: 10px 15px 5px 15px;
+}
+.course-card p {
+  font-family: 'Lato', sans-serif;
+  font-size: 0.95rem;
+  color: #334155;
+  margin: 0 15px 10px 15px;
+  line-height: 1.4;
+}
+.course-card button {
+  font-family: 'Lato', sans-serif;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin: 0 10px 10px 10px;
+  flex: 1; /* optional: make buttons equal width */
+}
+.course-card .view-course {
+  background-color: #3B82F6;  /* soft blue accent */
+  color: #FFFFFF;
+  font-size:1.2rem;
+}
+.course-card .view-course:hover {
+  background-color: #2563EB;
+}
+
+/* enroll button */
+.course-card .enroll {
+  background-color: #17c200;  /* Green for Add/Enroll */
+  color: #ffffff;
+   font-size:1.2rem;
+}
+
+.course-card .enroll:hover {
+  background-color: #67fc53;
+}
+.course-card .unenroll {
+    background-color: #F87171;  /* red for remove/unenroll */
+  color: #FFFFFF;
+   font-size:1.2rem;
+}
+
+.course-card .unenroll:hover {
+  background-color: #DC2626;
+}
+.course-data-bar .difficulty {
+  font-weight: 600;
+  font-size:1.2rem;
+}
+
+.course-data-bar .rating {
+  font-weight: 500;
+  color: #FACC15; /* yellow for stars or score */
+  font-size:1.2rem;
+}
+.buttons-2{
+display:flex;
+justify-content:space-around;
+gap:20px;
+}
+.stu-content{
+      display: flex;
+    gap: 20px;
+    margin-top: 20px;
+}
+.stu-data {
+    flex: 1;
+    padding: 20px;
+    border-radius: 16px;
+    background: #ffffffd9; /* soft white with slight transparency */
+    text-align: center;
+    font-size: 1.35rem;
+    font-weight: 600;
+    font-family: 'Lato', sans-serif; /* matches your global style */
+    color: #1e1e1e; /* dark text for readability */
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    margin: 10px;
+}
+
+.stu-data:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.22);
+}
+.view-course-section {
+  display:none;
+    width: 100%;
+    padding: 20px;
+}
+.view-course-section p {
+  font-family: 'Merriweather', serif;
+  font-size: 2.3rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  
+}
+.view-course-section .lesson-list {
+   font-family: 'Lato', sans-serif;
+    list-style: none;
+    padding: 0;
+    margin-bottom: 30px;
+}
+
+.view-course-section .lesson-list li  {
+    padding: 12px;
+    margin: 6px 0;
+    background: #f3f3f3;
+    border-radius: 8px;
+    font-size: 2.1rem;
+}
+.view-course-section .take_exam,
+.view-course-section .rate_exam {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  margin-right: 30px;
+  font-size: 2rem;
+}
+.view-course-section .take_exam {
+    background-color: #2563eb; /* blue */
+    color: white;
+}
+.view-course-section .rate_exam {
+    background-color: #fbbf24; /* yellow */
+}
+ .take_exam:hover {
+  transform: scale(1.05); /* slight zoom */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2); /* subtle shadow */
+}
+ .rate_exam:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+.view-course-bar {
+    background: #0d1b3d; /* deep academic blue */
+    color: #fff;
+    padding: 30px;
+    border-radius: 16px;
+    width: 90%;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    border-left: 6px solid #f1c40f; /* yellow accent */
+    display:none;
+}
+
+#view-course-title {
+    font-family: 'Merriweather', serif;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    text-transform: capitalize;
+    color: #f1c40f; /* highlight title in yellow */
+}
+
+.big-desc {
+    font-family: 'Lato', sans-serif;
+    font-size: 30px;
+    line-height: 1.7;
+    background: rgba(255, 255, 255, 0.08);
+    padding: 20px;
+    border-radius: 12px;
+    min-height: 120px;
+    letter-spacing: 0.3px;
+    color: #e6e6e6;
+}
+.exam {
+  max-width: 700px;
+  margin: 30px auto;
+  padding: 25px;
+  background-color: #f8f9fa;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  font-family: 'Lato', sans-serif;
+  display:none;
+}
+
+/* Each question block */
+.question {
+  padding: 15px 20px;
+  margin-bottom: 20px;
+  background-color: #ffffff;
+  border-left: 5px solid #007bff;
+  border-radius: 8px;
+  transition: transform 0.2s;
+}
+
+.question:hover {
+  transform: scale(1.02);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* Question text */
+.question p {
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+  color: #333333;
+  font-weight: 500;
+}
+
+/* Labels for True/False */
+.question label {
+  display: inline-block;
+  margin-right: 20px;
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 6px 12px;
+  border-radius: 6px;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.question input[type="radio"] {
+  margin-right: 6px;
+  accent-color: #007bff;
+}
+
+.question label:hover {
+  background-color: #007bff;
+  color: #fff;
+}
+
+/* Submit button */
+button.submit-btn {
+  display: block;
+  width: 100%;
+  padding: 12px 0;
+  margin-top: 20px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #fff;
+  background-color: #28a745;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+button.submit-btn:hover {
+  background-color: #218838;
+  transform: translateY(-2px);
+}
+
+button.submit-btn:active {
+  transform: translateY(1px);
+}
+.rating-section {
+    display: none; /* hidden by default */
+    margin-top: 10px;
+    padding: 15px;
+    background-color: #f9f9f9; /* light neutral background */
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+/* Text inside rating section */
+.rating-section p {
+    font-family: 'Lato', sans-serif;
+    font-size: 16px;
+    margin-bottom: 10px;
+    color: #1E3A8A; /* deep blue text */
+}
+
+/* Dropdown for rating */
+.course-rating {
+    font-family: 'Lato', sans-serif;
+    font-size: 16px;
+    padding: 5px 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: #fff;
+    color: #1E3A8A; /* deep blue text */
+    margin-right: 10px;
+    cursor: pointer;
+}
+
+/* Submit rating button */
+.submit-rating {
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    padding: 7px 15px;
+    background-color: #FFD700; /* yellow accent */
+    color: #1E3A8A; /* deep blue text */
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+
+/* Hover effect for submit button */
+.submit-rating:hover {
+    background-color: #FFC107; /* slightly darker yellow */
+    transform: scale(1.05);
+}
+
+/* Optional: style the rating section to match course card */
+.course-content-m .rating-section {
+    max-width: 350px;
+}
+.settings-container {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.settings-section {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    width: 400px;
+    box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+}
+
+.settings-section h4 {
+    font-size: 1.5rem;
+    font-family: 'Merriweather', serif;
+    color: #1E293B;
+    margin-bottom: 15px;
+}
+.settings-section label {
+    font-family: 'Lato', sans-serif;
+    font-size: 1rem;
+    color: #1E293B;
+    display: block;
+    margin-top: 12px;
+}
+
+.settings-section input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border-radius: 8px;
+    border: 2px solid #3B82F6;
+    font-size: 1rem;
+}
+
+.set-btn {
+    margin-top: 18px;
+    width: 100%;
+    padding: 12px;
+    background-color: #3B82F6;
+    color: white;
+    border: none;
+    font-size: 1.2rem;
+    font-family: 'Poppins', sans-serif;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s ease-in-out;
+}
+
+.set-btn:hover {
+    background-color: #2563EB;
+}
+@media (max-width: 2000px) {
+    .cell{
+        font-size:1.3rem;
+        padding-right: 20px;
+        padding-left:20px;
+    }
+
+    .cell:hover{
+        border: white solid 3px;
+    }
+    
+    .sidebar {
+        width: 200px;
+        padding: 20px 15px;
+    }
+    
+    .sidebar h2 {
+        font-size: 1.5rem;
+        margin-bottom: 30px;
+    }
+    
+    .sidebar .menu-item {
+        font-size: 1.2rem;
+        padding: 8px 12px;
+    }
+    
+    .main-content {
+        padding: 20px;
+    }
+    
+    .main-content h2 {
+        font-size: 1.6rem;
+    }
+    
+    .main-content h3 {
+        font-size: 1.3rem;
+    }
+    
+    .stu-data {
+        font-size: 1.1rem;
+        padding: 15px;
+    }
+    
+    .course-grid {
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+    
+    .course-card {
+        height: 180px;
+    }
+    
+    .course-image {
+        height: 60px;
+    }
+    
+    .course-card h4 {
+        font-size: 0.85rem;
+        margin: 6px 10px 3px 10px;
+    }
+    
+    .course-card p {
+        font-size: 0.7rem;
+        margin: 0 10px 6px 10px;
+        line-height: 1.3;
+    }
+    
+    .course-card button {
+        font-size: 0.85rem;
+        padding: 5px 8px;
+        margin: 0 6px 6px 6px;
+    }
+    
+    .course-card .course-data-bar {
+        padding: 6px 10px;
+        font-size: 0.75rem;
+    }
+    
+    .course-data-bar .difficulty,
+    .course-data-bar .rating {
+        font-size: 0.85rem;
+    }
+    
+    .view-course-section p {
+        font-size: 1.8rem;
+    }
+    
+    .view-course-section .lesson-list li {
+        font-size: 1.6rem;
+        padding: 10px;
+    }
+    
+    .view-course-section .take_exam,
+    .view-course-section .rate_exam {
+        font-size: 1.6rem;
+        padding: 8px 16px;
+    }
+    .view-course-bar {
+        width: 95%;
+        padding: 20px;
+    }
+
+    #view-course-title {
+        font-size: 25px;
+    }
+
+    .big-desc {
+        font-size: 20px;
+    }
+  }
+</style>
+<body>
+    <div class="navbar">
+        <div class="cell"  ><span class="logo-font" style="text-decoration:underline">we</span><span style="font-style: italic; color:white">Direct</span></div>
+      <div class="cell" id="home">Home</div>
+      <div class="cell" id="dash">dashboard</div>
+        <div class="cell" id="contact">Contact</div>
+        <div class="cell" id="about">About</div>
+    </div>
+   <div class="student-container">
+  <div class="sidebar">
+  <h2>EduPortal</h2>
+  <div class="EduPortal">
+    <div class="menu-item active" data-target="dashboard">Dashboard</div>
+    <div class="menu-item" data-target="myCourses">My Courses</div>
+    <div class="menu-item" data-target="catalog">Course Catalog</div>
+    <div class="menu-item" data-target="settings">Settings</div>
+  </div>
+</div>
+
+
+  <div class="main-content">
+
+    <div id="dashboard" class="content-section active">
+  <h2></h2>
+    <h3>continue your learning journey</h3>
+    <div class="stu-content">
+        <div class="stu-data">Courses Enrolled In:</div>
+        <div class="stu-data" id="study-tip-card" >Study Tip: </div>
+        <div class="stu-data" id="motivation-card">Motivational Quote: </div>
+    </div>
+    <div class="course-grid in_d_c"></div>
+        <div class="view-course-section" id="in_d">
+      <div class="course-content-m">
+        <p class="view-course-t"></p>
+<ul class="lesson-list"></ul>
+<button class="take_exam">Take Exam</button>
+<button class="rate_exam">Rate Course</button>
+</div>
+<div class="exam">
+    <div class="question" id="q1">
+      <p></p>
+      <label><input type="radio" name="q1" value="true"> True</label>
+      <label><input type="radio" name="q1" value="false"> False</label>
+    </div>
+
+    <div class="question" id="q2">
+      <p></p>
+      <label><input type="radio" name="q2" value="true"> True</label>
+      <label><input type="radio" name="q2" value="false"> False</label>
+    </div>
+
+    <div class="question" id="q3">
+      <p></p>
+      <label><input type="radio" name="q3" value="true"> True</label>
+      <label><input type="radio" name="q3" value="false"> False</label>
+    </div>
+
+    <button class="submit-btn">Submit</button>
+  </div>
+
+  <div class="rating-section" style="display:none;">
+        <p>Rate this course:</p>
+        <select class="course-rating">
+            <option value="1">⭐</option>
+            <option value="2">⭐⭐</option>
+            <option value="3">⭐⭐⭐</option>
+            <option value="4">⭐⭐⭐⭐</option>
+            <option value="5">⭐⭐⭐⭐⭐</option>
+        </select>
+        <button class="submit-rating">Submit Rating</button>
+    </div>
+
+</div>
+
+  </div>
+
+
+  <div id="mycourses" class="content-section">
+    <h2>Welcome back Student!</h2>
+    <h3>continue your learning journey</h3>
+    <div class="stu-content">
+        <div class="stu-data">Courses Enrolled In:</div>
+        <div class="stu-data">Study Tip: </div>
+        <div class="stu-data">Motivational Quote: </div>
+    </div>
+    <div class="course-grid in_d_c"></div>
+
+    <div class="view-course-section" id="in_c">
+      <div class="course-content-m">
+        <p class="view-course-t"></p>
+<ul class="lesson-list"></ul>
+<button class="take_exam">Take Exam</button>
+<button class="rate_exam">Rate Course</button>
+</div>
+
+<div class="exam">
+    <div class="question" id="q1">
+      <p></p>
+      <label><input type="radio" name="q1" value="true"> True</label>
+      <label><input type="radio" name="q1" value="false"> False</label>
+    </div>
+
+    <div class="question" id="q2">
+      <p></p>
+      <label><input type="radio" name="q2" value="true"> True</label>
+      <label><input type="radio" name="q2" value="false"> False</label>
+    </div>
+
+    <div class="question" id="q3">
+      <p></p>
+      <label><input type="radio" name="q3" value="true"> True</label>
+      <label><input type="radio" name="q3" value="false"> False</label>
+    </div>
+
+    <button class="submit-btn">Submit</button>
+  </div>
+
+  <div class="rating-section" >
+        <p>Rate this course:</p>
+        <select class="course-rating">
+            <option value="1">⭐</option>
+            <option value="2">⭐⭐</option>
+            <option value="3">⭐⭐⭐</option>
+            <option value="4">⭐⭐⭐⭐</option>
+            <option value="5">⭐⭐⭐⭐⭐</option>
+        </select>
+        <button class="submit-rating">Submit Rating</button>
+    </div>
+
+</div>
+
+  </div>
+
+
+  <div id="catalog" class="content-section">
+    <h2>Course Catalog</h2>
+    <h3>Explore and enroll in courses to expand your knowledge</h3>
+   <div class="course-grid in_catalog"></div>
+   <div class="view-course-bar">
+    <p id="view-course-title"></p>
+    <div class="big-desc"></div>
+   </div>
+  </div>
+
+
+  <div id="settings" class="content-section" >
+    <h2>Account Settings</h2>
+    <h3>Manage your profile and preferences</h3>
+
+    <div class="settings-container">
+        
+        <div class="settings-section">
+            <h4>Update Profile</h4>
+
+            <label>Full Name</label>
+            <input type="text" id="set-name" placeholder="Enter your name">
+
+            <label>Email</label>
+            <input type="email" id="set-email" placeholder="Enter your email">
+
+            <button id="save-profile" class="set-btn">Save Changes</button>
+        </div>
+
+        <div class="settings-section">
+            <h4>Change Password</h4>
+
+            <label>New Password</label>
+            <input type="password" id="set-pass" placeholder="New password">
+
+            <label>Confirm Password</label>
+            <input type="password" id="set-pass-confirm" placeholder="Confirm password">
+
+            <button id="change-pass" class="set-btn">Update Password</button>
+        </div>
+
+    </div>
+  </div>
+</div>
+</body>
+<script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+<script>
+    let courses=[
+        {
+            title:"Introduction to Web Development",
+            description:"Learn the fundamentals of HTML, CSS, and JavaScript to build modern websites",
+            color:"blue",
+            difficulty:"beginner",
+            rating:"⭐⭐⭐⭐☆",
+            lessons_link:["https://youtu.be/HfTXHrWMGVY?si=XVknTL69An9Svk6m","https://youtu.be/88QJumITbQA?si=lZca2fgMfGMIQ2uJ","https://youtu.be/BvJYXl2ywUE?si=Tg6SI4Ei-HtYsUXC","https://youtu.be/PypMN-yui4Y?si=yeTcTQQQatByOI3c","https://youtu.be/1rbo_HHt5nw?si=Btpy9tAlInf4PRI7","https://youtu.be/bFvjE4ZRtSE?si=gfJGTPEM9uBtVIJp","https://youtu.be/bFvjE4ZRtSE?si=dOcbDhfZ0vReCs3l","https://youtu.be/Sv_NAxi_jNs?si=jDJf_GHda5vWApK4","https://youtu.be/nKa1JPf0ZN4?si=Vvgo00ogkAzQEcYN","https://youtu.be/auWKaf0m0S0?si=pEnTbZ595oyT8yLl"],
+            big_description:"This course provides a solid foundation in the essential technologies of the web: HTML for structure, CSS for styling, and JavaScript for interactivity. You’ll learn how modern websites are built from the ground up, explore best practices, and develop the skills needed to create clean, responsive, and user-friendly interfaces. Through practical examples and guided lessons, you’ll gain confidence in building real projects and understanding how the pieces of the web fit together. Perfect for beginners who want to start their journey into web development with strong fundamentals",
+            questions: [{ question: "HTML is used for styling web pages.", answer: false },{ question: "CSS controls the layout and style of web pages.", answer: true },{ question: "JavaScript can make a website interactive.", answer: true },{ question: "You cannot use HTML without CSS.", answer: false }],
+            ratings:[]
+        },
+        {
+            title:"Data Structures and Algothirims",
+            description:"Master essential data structures and algorithms for technical interviews.",
+            color:"red",
+            difficulty:"Intermediate",
+            rating:"⭐⭐⭐☆☆",
+            lessons_link:["https://youtu.be/xX5iOYCJmBI?si=JNTcwqn_3FTdp2S6","https://youtu.be/KInG04mAjO0?si=B7-pR80wmujVhjNE","https://youtu.be/nqXaPZi99JI?si=YQzde3N1dgvBU1E-","https://youtu.be/7z_HXFZqXqc?si=AKxpqGZ1VjN-dT7b","https://youtu.be/N6dOwBde7-M?si=rj7gYwXKCke8o7KU","https://youtu.be/jzJlq35dQII?si=yhyw_l8gFRdNlNi9","https://youtu.be/30MKAcoffIo?si=iQx5QYwtXYYfAkps","https://youtu.be/XMUe3zFhM5c?si=BGxyJIFoh5U_SzNH","https://youtu.be/246V51AWwZM?si=W7ImiOdaBSXgRBej","https://youtu.be/xrMppTpoqdw?si=VURyQvb_QILrBlwc"],
+        big_description:"This course builds your understanding of the most important data structures and algorithms used in software development and technical interviews. You'll learn how arrays, linked lists, stacks, queues, trees, graphs, sorting, searching, and more work behind the scenes—and how to choose the right approach to solve real problems efficiently. With clear explanations and practical examples, this intermediate-level course helps you think like a programmer, improve your problem-solving skills, and prepare confidently for coding interviews.",
+      questions: [{ question: "A stack follows the Last In First Out (LIFO) principle.", answer: true },{ question: "In a queue, elements are removed in Last In First Out order.", answer: false },{ question: "Binary search works on unsorted arrays.", answer: false },{ question: "Linked lists use nodes to store elements.", answer: true }],
+      ratings:[]   
+      },
+        {
+            title:"Machine Learning Fundamentals",
+            description:"Explore the basics of machine learning and build your first ML models.",
+            color:"#FDE68A",
+            difficulty:"Advanced",
+            rating:"⭐⭐⭐⭐⭐",
+            lessons_link:["https://youtu.be/jGwO_UgTS7I?si=-h20etacRaQoH95Q", "https://youtu.be/4b4MUYve_U8?si=6zgw8Xp-v9JTiq4d", "https://youtu.be/het9HFqo1TQ?si=j7-y5Q1opeHRnoW3", "https://youtu.be/iZTeva0WSTQ?si=l3abchCMpqE0Ztf9", "https://youtu.be/nt63k3bfXS0?si=Sb43RKVjX_aESXJ3", "https://youtu.be/lDwow4aOrtg?si=seTy4zmyCotOrnx4", "https://youtu.be/8NYoQiRANpg?si=radT71Bpfij31Vjc", "https://youtu.be/rjbkWSTjHzM?si=UnHE_2BNls4qIvcr", "https://youtu.be/iVOxMcumR4A?si=1Bv2ybT9TpzFCtSh", "https://youtu.be/wr9gUr-eWdA?si=TQkF3MYnh6hbxfmv"],
+            big_description:"his advanced course introduces the core concepts that power modern machine learning. You’ll learn how machines identify patterns, make predictions, and improve through data. Starting from foundational theory and moving into hands-on model building, the course covers topics like supervised and unsupervised learning, training processes, evaluation techniques, and common ML algorithms. By the end, you’ll understand how real ML systems work and be able to build, train, and test your own models with confidence. Perfect for learners ready to take a deeper step into AI and intelligent systems.",
+        questions: [{ question: "Supervised learning uses labeled data.", answer: true },{ question: "Unsupervised learning requires labeled data.", answer: false },{ question: "Machine learning models improve with more data.", answer: true },{ question: "All machine learning algorithms are neural networks.", answer: false }],
+        ratings:[]
+        },
+        {
+            title:"Mobile App Development with React Native",
+            description:"Build cross-platform mobile applications using React Native.",
+            color:"purple",
+            difficulty:"Intermediate",
+            rating:"⭐⭐⭐☆☆",
+            lessons_link:["https://youtu.be/_P7wHN_kOv4?si=ZRTBQ53hSChW-x91", "https://youtu.be/X52b-8y2Hf4?si=SHEJIuiOhK77-rQW", "https://youtu.be/3Ay2lS6tm4M?si=y-9fnmyJphH6akHB", "https://youtu.be/7O43VDOlQ_o?si=HqIV5FBs80gf-CJe", "https://youtu.be/Gk6RF5k3C2M?si=7mS1bMYh3B41k62u", "https://youtu.be/-E1tQPQSAxc?si=ThT7mVXrhzYCn_wB", "https://youtu.be/sv71JMZEpYY?si=gLR2O-y2VpJa7rzh", "https://youtu.be/QHorNUuEXc0?si=8YRGL12OJkhpeY3g", "https://youtu.be/jWwOTg35COs?si=Rmli6oxXfq_zI1eY", "https://youtu.be/01FuE1RnajY?si=Dd4edGaqCqThJtVt"],
+            big_description:"This course teaches you how to build powerful, cross-platform mobile applications using React Native. You’ll learn how to create reusable components, manage app state, handle navigation, and connect to APIs—all while writing code that works on both iOS and Android. Through practical, hands-on lessons, you'll understand how React Native bridges JavaScript with native mobile features, enabling fast and efficient development. Ideal for intermediate learners looking to bring their app ideas to life with modern mobile development tools.",
+        questions: [{ question: "React Native allows building apps only for Android.", answer: false },{ question: "Components are reusable building blocks in React Native.", answer: true },{ question: "React Native uses JavaScript for development.", answer: true },{ question: "State management is not needed in React Native apps.", answer: false }],
+        ratings:[]
+          },
+        {
+            title:"Digital Marketing Essentials",
+            description:"Learn SEO, social media marketing, and content strategy.",
+            color:"blue",
+            difficulty:"Beginner",
+            rating:"⭐⭐⭐⭐⭐",
+            lessons_link:["https://youtu.be/zw-nBnWbQD4?si=ZFdxTZ7frTQttBi7", "https://youtu.be/0sXYuIHPVik?si=gI7CZYkUctZFNFMP", "https://youtu.be/nkuPUJVzB_E?si=f6zRknKCxdjzivIJ", "https://youtu.be/_2H7OlHkv1w?si=r5zrnIva_rXFgM4G", "https://youtu.be/3w3QSrq4Rho?si=858eQESsTPIKadcP", "https://youtu.be/2y_RyF5A4Wo?si=3o2SLRTlnWYP4413", "https://youtu.be/I0wpbbYFm5s?si=2l9crC5tVy-0MhQ-", "https://youtu.be/yLNSQyExhTU?si=KLuSeA53U6awvnTG", "https://youtu.be/RwnbsYjIXXE?si=kf7OEoK27WYzf0Zy", "https://youtu.be/46IXZFV4_tw?si=1NbACZy1Y3jqzFoj"],
+            big_description:"This course gives you a clear introduction to the core areas of digital marketing, including SEO, social media marketing, and content strategy. You'll learn how to increase online visibility, create engaging content, and attract the right audience across major platforms. Through practical lessons and real examples, you’ll understand how modern marketing campaigns are planned, executed, and optimized. Perfect for beginners who want to build a strong foundation and start promoting brands effectively in the digital world.",
+            questions: [{ question: "SEO stands for Search Engine Optimization.", answer: true },{ question: "Social media marketing is not part of digital marketing.", answer: false },{ question: "Content strategy involves planning and creating content.", answer: true },{ question: "Digital marketing does not include email campaigns.", answer: false }],
+            ratings:[]
+        },
+        {
+            title:"Responsive Web Design",
+            description:"Master the principles of responsive design, CSS Grid, and Flexbox to make websites look perfect on any device.",
+            color:"red",
+            difficulty:"beginner",
+            rating:"⭐⭐⭐⭐☆",
+            lessons_link:["https://youtu.be/3tLb3i7GB38?si=iyoMlaIgQpkomGV0","https://youtu.be/3tLb3i7GB38?si=jt44E4w4I_fOD6k8","https://youtu.be/JANETBQZJ8E?si=caTQqX7oLzx9xBHo","https://youtu.be/ykgQosTbeSQ?si=82J86OJ0gIASJxWN","https://youtu.be/5xzaGSYd7jM?si=GIRNBuvnGy8jLCjD","https://youtu.be/0gBnRll5XgA?si=cdtHN6JF39BmkUT_","https://youtu.be/hS97LtBdM7I?si=Lyjm96IPEQzK48ur","https://youtu.be/RRLDd1kaw3o?si=70cJUh1rlqHMj88T","https://youtu.be/FDh7Mdl2oww?si=L_ER6AxAhoYcxc8U","https://youtu.be/LlSH8u0o1-A?si=Kkd5pllIwHGJEfIi"],
+            big_description:"This course teaches you how to create websites that look great and function smoothly on any screen size—from mobile phones to large desktops. You’ll learn the core principles of responsive design, including fluid layouts, media queries, CSS Grid, and Flexbox. Through practical examples, you’ll understand how to structure modern page layouts and adapt them to different devices. Perfect for beginners who want to build professional, mobile-friendly websites with confidence.",
+        questions: [{ question: "CSS Grid is used for layout design.", answer: true },{ question: "Flexbox cannot be used for responsive layouts.", answer: false },{ question: "Media queries allow styles to change based on screen size.", answer: true },{ question: "Responsive design only works on desktop screens.", answer: false }],
+        ratings:[]
+          },
+        {
+            title:"Cloud Computing with AWS",
+            description:"Master AWS services and cloud architecture principles.",
+            color:"#FDE68A",
+            difficulty:"beginner",
+            rating:"⭐⭐⭐⭐☆",
+            lessons_link:["https://youtu.be/3XFODda6YXo?si=sTYRZlc7Mw9OpJ7i","https://youtu.be/r4YIdn2eTm4?si=QOMqqai3MvOiNf8d","https://youtu.be/EUFOW6a-24?si=VCqoFMK34L25KzXp","https://youtu.be/RLd_XTyt-w8?si=x1rCUMZXtf4wECSZ","https://youtu.be/RWgW-CgdIk0?si=QD9Ka6HtGPpAmQkP","https://youtu.be/rIk19Cn50-A?si=wFqtrDCr5U_CwXs","https://youtu.be/8TlukLu11Yo?si=B-w434nsIbWe_hNl","https://youtu.be/Uh3bMXSLXCM?si=uYhgCLpykRqqvc_c"],
+            big_description:"This course introduces you to the fundamentals of cloud computing using Amazon Web Services (AWS), the world’s leading cloud platform. You’ll learn how key AWS services work—such as compute, storage, databases, and networking—and how they fit together to build secure, scalable applications. With simple explanations and hands-on examples, the course guides you through essential cloud architecture principles, helping you understand real-world deployment strategies. Perfect for beginners who want to start their cloud journey and gain confidence using AWS.",
+          questions: [{ question: "AWS is a cloud computing platform.", answer: true },{ question: "AWS only provides storage services.", answer: false },{ question: "Cloud computing allows scalable applications.", answer: true },{ question: "AWS is not used for networking.", answer: false }],
+          ratings:[]
+        },
+        {
+            title:"Binary & Digital Logic Fundamentals",
+            description:"Understand the basics of binary numbers, logic gates, and how computers process information.",
+            color:"purple",
+            difficulty:"beginner",
+            rating:"⭐⭐⭐⭐⭐",
+            lessons_link:["https://youtu.be/BB6NrgPmoPY?si=NLj-CLNKnJtVOsDP","https://youtu.be/rIRZcLLklIg?si=xTYLZpMZwlV6NPFZ","https://youtu.be/CTXfhD1FypY?si=6dtca6g0bT8szpv-","https://youtu.be/fPNJQC__PRQ?si=PdwcUJMmcwahimkT","https://youtu.be/ISGowJIfVuI?si=RNLVr_U8vwGP45de","https://youtu.be/PJQBrW3u8o4?si=ig-N51tGhoR4T4Rf","https://youtu.be/3iMMUpYZ8Nk?si=6CqjnfC5O9paxr5q","https://youtu.be/aX3hS2zEqmM?si=NLGVGJhLcp3uSXHO","https://youtu.be/jVDuNwAKvbg?si=GQVb8Y9VWBs1UGTc","https://youtu.be/rmoS1Pt-49w?si=DF9A6TfiHT9R2u1e"],
+            big_description:"This course introduces the foundational concepts that make modern computers work. You’ll learn how binary numbers represent data, how logic gates perform basic operations, and how these simple building blocks combine to form more complex digital circuits. Through practical explanations and visual examples, you'll understand how computers store, process, and manipulate information at the lowest level. Ideal for beginners who want to build a strong base in digital logic and computer architecture.",
+        questions: [{ question: "Binary numbers use only 0 and 1.", answer: true },{ question: "Logic gates perform mathematical operations.", answer: true },{ question: "All computers use analog signals only.", answer: false },{ question: "Digital circuits are built using logic gates.", answer: true }],
+        ratings:[]
+          },
+        {
+            title:"Calculus for Engineers",
+            description:"Master differentiation, integration, and applications of calculus in real-world engineering problems.",
+            color:"#FDE68A",
+            difficulty:"beginner",
+            rating:"⭐⭐⭐☆☆",
+            lessons_link:["https://youtu.be/Su4nfJ_PrM4?si=_VpRt7my2Zvf8sbL","https://youtu.be/2-xHwk7rB94?si=St9puGWCwqza6Tbs","https://youtu.be/Y0-iT0c-6vg?si=igKMKLS_yZaWb9q4","https://youtu.be/QRU37u2Q-KY?si=b9xW9cFsoeZfefYs","https://youtu.be/Os1nnqzw29Y?si=KHtR8mZluacG0ayz","https://youtu.be/4GJiz6jxOac?si=A41BXjPxt5WNTbMV","https://youtu.be/CWIaPrwLyjM?si=g3bQ09n16f3bGYxA","https://youtu.be/Ce0MV56LSm8?si=BtP-iB8ohDjZIdYl","https://youtu.be/iB_zweg384M?si=HT6AJ1Ra84gSS4Yb"],
+            big_description:"This course builds a strong foundation in the core concepts of calculus used throughout engineering. You’ll learn essential techniques in differentiation and integration, along with their real-world applications in fields like physics, mechanics, and electrical engineering. Through clear explanations and practical problem-solving, you’ll understand how calculus models change, motion, and complex systems. Perfect for beginners who want to strengthen their mathematical skills and apply calculus confidently in engineering contexts",
+        questions: [{ question: "Differentiation calculates the rate of change.", answer: true },{ question: "Integration is used to calculate the area under a curve.", answer: true },{ question: "Calculus has no applications in engineering.", answer: false },{ question: "All calculus functions are linear.", answer: false }],
+        ratings:[]
+          }
+    ]
+   $("#home").click(function() {
+    window.location.href="homePage.html";
+    localStorage.setItem("flag","false");
+});
+$('.menu-item').click(changeMode);
+$(document).on("click", ".d-view", showCourse);
+function showCourse(){
+  const courseCard = $(this).closest(".course-card");
+  const title = courseCard.find("h4").text();
+  
+  const area = $(this).closest(".content-section");
+  area.children(':not(.view-course-section)').hide();
+  const viewSection = area.find(".view-course-section");
+    viewSection.show();
+$(".view-course-section").find('.course-content-m').show();
+$(".view-course-section").children(':not(.course-content-m)').hide();
+    // load course data
+    let course=find_course(title);
+    $(".view-course-t").text(title);
+const lessonList = viewSection.find(".lesson-list");
+        $(".lesson-list").empty();
+    for(let i=0;i<course.lessons_link.length;i++){
+    // Create <li> element
+const li = $("<li>").text("Lesson "+(i+1));
+// Create <a> element and append <li> inside it
+const link = $("<a>").attr("href", course.lessons_link[i]).attr("target", "_blank").append(li);
+// Append to some container, e.g., the lesson list
+$(lessonList).append(link);
+    }
+}
+function deepEqual(a, b) {
+    if (!Array.isArray(a) || !Array.isArray(b)) return false;
+    if (a.length !== b.length) return false;
+
+    return a.every((obj, i) => {
+        return JSON.stringify(obj) === JSON.stringify(b[i]);
+    });
+}
+    function loadCourseCatalog(){
+      $('.course-grid.in_catalog').empty();
+      let system_courses=JSON.parse(localStorage.getItem("system_courses"));
+      let page_courses = JSON.parse(JSON.stringify(courses));
+      if(deepEqual(courses,system_courses)){
+        courses.forEach(course => {
+   const $card = $('<div>').addClass('course-card');
+$('.course-grid.in_catalog').append($card);
+const $image = $('<div>').addClass('course-image').css('background-color', course.color);
+$card.append($image);
+const $dataBar = $('<div>').addClass('course-data-bar');
+$dataBar.html(`<div class="difficulty">${course.difficulty}</div>
+               <div class="rating">${course.rating}</div>`);
+$card.append($dataBar);
+const title=$('<h4>').html(course.title);
+    $card.append(title);
+    const desc=$('<p>').html(course.description);
+        $card.append(desc);
+       const buttons = $('<div>').addClass("buttons-2").html(`
+    <button class="view-course c-view">view</button>
+    <button class="enroll">enroll</button>
+    
+`);
+$card.append(buttons);
+});
+      }
+      else{
+ system_courses.forEach(course => {
+   const $card = $('<div>').addClass('course-card');
+$('.course-grid.in_catalog').append($card);
+const $image = $('<div>').addClass('course-image').css('background-color', course.color);
+$card.append($image);
+const $dataBar = $('<div>').addClass('course-data-bar');
+$dataBar.html(`<div class="difficulty">${course.difficulty}</div>
+               <div class="rating">${course.rating}</div>`);
+$card.append($dataBar);
+const title=$('<h4>').html(course.title);
+    $card.append(title);
+    const desc=$('<p>').html(course.description);
+        $card.append(desc);
+       const buttons = $('<div>').addClass("buttons-2").html(`
+    <button class="view-course c-view">view</button>
+    <button class="enroll">enroll</button>
+    
+`);
+$card.append(buttons);
+});
+      }
+    }
+    // loadCourseCatalog();
+$('.menu-item[data-target="catalog"]').click(loadCourseCatalog);
+function changeMode(){
+  $('.menu-item').removeClass("active");
+  $(this).addClass("active");
+  $('.content-section').removeClass("active");
+
+  if($(this).data('target')=="dashboard"){
+    $('#dashboard').addClass("active");
+    
+    // show normal dashboard elements
+    $("#dashboard > *:not(.view-course-section#in_d)").show();
+    // hide view-course section
+    $(".view-course-section#in_d").hide();
+  }
+  else if($(this).data('target')=="myCourses"){
+    $('#mycourses').addClass("active");
+    
+    // show normal mycourses elements
+    $("#mycourses > *:not(.view-course-section#in_c)").show();
+    // hide view-course section
+    $(".view-course-section#in_c").hide();
+  }
+  else if($(this).data('target')=="catalog"){
+    $('#catalog').addClass("active");
+    
+    // show normal dashboard elements
+    $("#catalog > *:not(.view-course-bar").show();
+    // hide view-course section
+    $(".view-course-bar").hide();
+  }
+  else{
+    $('#settings').addClass("active");
+  }
+}
+
+function greetStudent(){
+  const user = JSON.parse(localStorage.getItem('loggedInUser'));
+$("#dashboard h2").text("Welcome back, "+user.username);
+$("#mycourses h2").text("Welcome back, "+user.username);
+}
+// Fetch a study quote
+async function loadStudyTip() {
+    try {
+        const response = await fetch("https://quotes.rest/qod?category=education");
+        const data = await response.json();
+        // The API returns the quote text in data.contents.quotes[0].quote
+        const tip = data.contents.quotes[0].quote;
+        document.getElementById("study-tip-card").innerText = tip;
+    } catch (err) {
+        console.error(err);
+        document.getElementById("study-tip-card").innerText = "Keep studying hard!";
+    }
+}
+
+// Fetch a motivational quote
+async function loadMotivation() {
+    try {
+        const response = await fetch("https://type.fit/api/quotes");
+        const data = await response.json();
+        // Pick a random quote
+        const randomIndex = Math.floor(Math.random() * data.length);
+        const quote = data[randomIndex].text;
+        document.getElementById("motivation-card").innerText = quote;
+    } catch (err) {
+        console.error(err);
+        document.getElementById("motivation-card").innerText = "You can do it!";
+    }
+}
+
+function find_course(courseName){
+  return courses.find(c => c.title === courseName);
+}
+function loadStudentCourses(){
+  const user = JSON.parse(localStorage.getItem('loggedInUser'));
+
+user.courses.forEach(course => {
+  let desired_course=find_course(course); //search for every student course in courses of system
+        let course_card= $("<div>").addClass("course-card"); //create card for course
+        let image = $('<div>').addClass('course-image').css('background-color',desired_course.color );//get all course info
+        let difficulty=desired_course.difficulty;
+        let rating=desired_course.rating;
+        let title=desired_course.title;
+        let desc=desired_course.description;
+
+        const dataBar = $('<div>').addClass('course-data-bar').html(`<div class="difficulty">${difficulty}</div>
+               <div class="rating">${rating}</div>`); //databar for course
+const title_2=$('<h4>').html(title);
+  const desc_2=$('<p>').html(desc);
+        const buttons = $('<div>').addClass("buttons-2").html(`<button class="view-course d-view">view</button>
+          <button class="unenroll">unenroll</button>`);
+
+    course_card.append(image);//append all course info
+     course_card.append(dataBar);      
+    course_card.append(title_2);
+     course_card.append(desc_2); 
+       course_card.append(buttons);
+          $(".course-grid.in_d_c").append(course_card);
+    });
+  }
+
+$(document).on("click",".enroll",enroll);
+function enroll(){
+   const courseCard = $(this).closest(".course-card");
+const courseTitle = courseCard.find("h4").text();
+const loggedInUser = JSON.parse(localStorage.getItem("loggedInUser"));
+if (loggedInUser.courses.includes(courseTitle)){
+  alert("Already enrolled in "+courseTitle);
+  return;
+}
+else{
+  loggedInUser.courses.push(courseTitle);
+
+// Update localStorage with the new data
+localStorage.setItem("loggedInUser", JSON.stringify(loggedInUser));
+
+let desired_course=find_course(courseTitle);
+
+let course_card= $("<div>").addClass("course-card"); //create card for course
+        let image = $('<div>').addClass('course-image').css('background-color',desired_course.color );//get all course info
+        let difficulty=desired_course.difficulty;
+        let rating=desired_course.rating;
+        let title=desired_course.title;
+        let desc=desired_course.description;
+
+        const dataBar = $('<div>').addClass('course-data-bar').html(`<div class="difficulty">${difficulty}</div>
+               <div class="rating">${rating}</div>`); //databar for course
+const title_2=$('<h4>').html(title);
+  const desc_2=$('<p>').html(desc);
+        const buttons = $('<div>').addClass("buttons-2").html(`<button class="view-course d-view">view</button>
+          <button class="unenroll">unenroll</button>`);
+
+    course_card.append(image);//append all course info
+     course_card.append(dataBar);      
+    course_card.append(title_2);
+     course_card.append(desc_2); 
+       course_card.append(buttons);
+          $(".course-grid.in_d_c").append(course_card);
+        }
+
+}
+$(document).on("click", ".unenroll", function () {
+    const courseCard = $(this).closest(".course-card");
+    const courseTitle = courseCard.find("h4").text();
+
+    // Update user data normally (you already do this)
+    let loggedInUser = JSON.parse(localStorage.getItem("loggedInUser"));
+    loggedInUser.courses = loggedInUser.courses.filter(c => c !== courseTitle);
+    localStorage.setItem("loggedInUser", JSON.stringify(loggedInUser));
+
+    // Remove from the current grid
+    courseCard.remove();
+
+    // Remove the same course from BOTH sections
+    // (dashboard + my courses)
+   $('#dashboard .in_d_c .course-card, #mycourses .in_d_c .course-card').each(function () {
+    if ($(this).find("h4").text() === courseTitle) {
+        $(this).remove();
+    }
+});
+});
+
+$("#about").click(function(){
+  window.location.href="about.html";
+})
+$(".view-course.c-view").click(function(){
+const courseCard = $(this).closest(".course-card");
+  const title = courseCard.find("h4").text();
+  
+  const area = $(this).closest(".content-section");
+  area.children(':not(.view-course-bar)').hide();
+  const viewSection = area.find(".view-course-bar");
+    viewSection.show();
+
+let desired_course=find_course(title);
+$("#view-course-title").text("What is "+desired_course.title);
+$(".big-desc").html(desired_course.big_description);
+})
+
+$(document).on("click", ".take_exam", function() {
+    const content = $(this).closest(".course-content-m");
+    const title=content.find("p").text();
+
+    const area = $(this).closest(".view-course-section");
+    
+    // Hide all children except the exam section
+    area.children().not(".exam").hide();
+
+    // Show the exam section
+    const viewSection = area.find(".exam");
+    viewSection.show();
+
+    let desired_course_questions=find_course(title).questions;
+    for(let i=0;i<3;i++){
+      $(.exam #q${i + 1} p).text(desired_course_questions[i].question);
+    }
+})
+
+$(document).on("click", ".submit-btn", function(){
+   const examSection = $(this).closest(".exam");
+   let userAnswers = [];
+   for(let i=0;i<3;i++){
+    const questionDiv = examSection.find("#q" + (i + 1));
+        const selectedAnswer = questionDiv.find("input[type='radio']:checked").val();
+        userAnswers.push(selectedAnswer === "true");
+   }
+   const title = examSection.siblings(".course-content-m").find(".view-course-t").text();
+   let course_questions=find_course(title).questions;
+   let count=0;
+   for(let i=0;i<3;i++){
+    if(userAnswers[i]==course_questions[i].answer){
+      count++;
+    }
+   }
+   alert("You scored "+count+" / "+"3 in the exam");
+   $(".view-course-section").children(':not(.course-content-m)').hide();
+   $(".view-course-section").find('.course-content-m').show();
+})
+$(document).on("click", ".rate_exam", function(){
+    const courseSection = $(this).closest(".view-course-section");
+    
+    // Hide everything except the rating section
+    courseSection.children(':not(.rating-section)').hide();
+    
+    // Show the rating section
+    courseSection.find('.rating-section').show();
+});
+$(document).on("click", ".submit-rating", function() {
+    // get rating as a number
+    let rating = Number($(this).siblings(".course-rating").val());
+
+    // get the correct course section
+    const content = $(this).closest(".view-course-section");
+    
+    // get the course title
+    const title = content.find(".course-content-m .view-course-t").text();
+
+    // find the course object
+    let desired_course = find_course(title);
+
+    // ensure ratings array exists
+    if (!desired_course.ratings) desired_course.ratings = [];
+
+    // store rating
+    desired_course.ratings.push(rating);
+
+    alert("Rating successfully recorded!");
+
+    // hide rating section & exam section, show main course content
+    content.children(':not(.course-content-m)').hide();
+    content.find('.course-content-m').show();
+});
+$("#save-profile").click(function() {
+    let name = $("#set-name").val();
+    let email = $("#set-email").val();
+
+    if(name === "" || email === "") {
+        alert("Please fill all fields.");
+        return;
+    }
+
+    localStorage.setItem("profileName", name);
+    localStorage.setItem("profileEmail", email);
+
+    alert("Profile updated successfully!");
+});
+
+$("#change-pass").click(function() {
+    let pass1 = $("#set-pass").val();
+    let pass2 = $("#set-pass-confirm").val();
+
+    if(pass1 === "" || pass2 === "") {
+        alert("Enter both password fields.");
+        return;
+    }
+    if(pass1 !== pass2) {
+        alert("Passwords do not match.");
+        return;
+    }
+
+    localStorage.setItem("profilePassword", pass1);
+    alert("Password changed!");
+    
+    $("#set-pass").val("");
+    $("#set-pass-confirm").val("");
+});
+
+ $("#contact").click(function(){
+    window.location.href="contact.html"
+})
+
+// Call the functions
+loadStudyTip();
+loadMotivation();
+loadStudentCourses();
+greetStudent();
+</script>
+</html>

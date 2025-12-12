@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WeDirect – Contact Us</title>
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Poppins:wght@400;500&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* NAVBAR */
+        .navbar{
+display:flex;
+flex-direction:row;
+width:100%;
+background-color:#3B82F6;
+}
+.cell{
+    color:#FACC15;
+    font-size:2.3rem;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+   padding-left:60px;
+   padding-right:60px;
+}
+.cell:hover{
+    background-color:#012b70;
+    border: white solid 5px;
+    cursor:pointer;
+}
+.logo-font{
+      font-family: 'Merriweather', serif;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+ body {
+            background-color: #111827;
+            margin: 0;
+            color: white;
+            font-family: 'Lato', sans-serif;
+        }
+
+        /* MAIN CONTACT SECTION */
+        .contact-container {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 60px;
+            margin-top: 80px;
+            padding: 40px;
+        }
+
+        .contact-form {
+            width: 40%;
+            background: #1F2937;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0px 0px 20px rgba(0,0,0,0.3);
+        }
+
+        .contact-form h2 {
+            font-family: 'Merriweather', serif;
+            font-size: 2.5rem;
+            color: #FACC15;
+            margin-bottom: 20px;
+        }
+
+        .contact-form label {
+            font-size: 1.2rem;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 14px;
+            background: #E5E7EB;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            margin-bottom: 20px;
+        }
+
+        .contact-form button {
+            width: 100%;
+            padding: 14px;
+            background: #3B82F6;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .contact-form button:hover {
+            background: #2563EB;
+        }
+
+        /* CONTACT INFO BOX */
+        .contact-info {
+            width: 30%;
+            background: #1F2937;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0px 0px 20px rgba(0,0,0,0.3);
+            text-align: left;
+        }
+
+        .contact-info h3 {
+            font-family: 'Merriweather', serif;
+            font-size: 2rem;
+            color: #FACC15;
+        }
+
+        .contact-info p {
+            font-size: 1.2rem;
+            line-height: 1.7;
+            margin-top: 20px;
+            color: #E5E7EB;
+        }
+
+        /* RESPONSIVE */
+        @media(max-width: 2000px) {
+            .contact-container {
+                flex-direction: column;
+                align-items: center;
+                gap: 40px;
+            }
+
+            .contact-form, .contact-info {
+                width: 90%;
+            }
+
+            .cell {
+                font-size: 1.2rem;
+                padding: 15px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <div class="cell"  ><span class="logo-font" style="text-decoration:underline">we</span><span style="font-style: italic; color:white">Direct</span></div>
+      <div class="cell" id="home">Home</div>
+      <div class="cell" id="dash">dashboard</div>
+        <div class="cell">Contact</div>
+        <div class="cell" id="about">About</div>
+    </div>
+
+    <!-- CONTACT PAGE MAIN SECTION -->
+    <div class="contact-container">
+
+        <!-- LEFT: Contact Form -->
+        <div class="contact-form">
+            <h2>Contact Us</h2>
+
+            <label>Name</label>
+            <input id="i1" type="text" placeholder="Enter your full name">
+
+            <label>Email</label>
+            <input id="i2" type="email" placeholder="Enter your email">
+
+            <label>Message</label>
+            <textarea id="i3" rows="5" placeholder="Type your message here..."></textarea>
+
+            <button id="send">Send Message</button>
+        </div>
+
+        <!-- RIGHT: Contact Information -->
+        <div class="contact-info">
+            <h3>Reach Us</h3>
+            <p><strong>Email:</strong> support@wedirect.com</p>
+            <p><strong>Phone:</strong> +1 (555) 234-5678</p>
+            <p><strong>Address:</strong><br>WeDirect Learning Hub<br>123 Knowledge Street<br>Education City</p>
+            <p>We usually respond within 24 hours.</p>
+        </div>
+
+    </div>
+
+</body>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $("#send").click(function(){
+alert("message sent successfully");
+$("#i1").val("");
+$("#i2").val("");
+$("#i3").val("");
+        })
+        $("#home").click(function() {
+            window.location.href = "homePage.html";
+        });
+        $("#dash").click(function() {
+            let flag=localStorage.getItem("flag");
+            if(flag=="true"){
+            window.location.href = "student.html";
+            }
+            else{
+                alert("please login or sign up first");
+            }
+        });
+    $("#about").click(function(){
+  window.location.href="about.html";
+})
+    </script>
+</html>

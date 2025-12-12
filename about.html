@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - WeDirect</title>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        .navbar{
+            display:flex;
+            flex-direction:row;
+            width:100%;
+            background-color:#3B82F6;
+        }
+        .cell{
+            color:#FACC15;
+            font-size:2.3rem;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            padding-left:60px;
+            padding-right:60px;
+        }
+        .cell:hover{
+            background-color:#012b70;
+            border: white solid 5px;
+            cursor:pointer;
+        }
+        body{
+            background-color:#111827;
+            margin:0;
+        }
+        .logo-font{
+            font-family: 'Merriweather', serif;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        
+        .about-container {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 40px;
+        }
+        
+        .about-section {
+            background-color: #1F2937;
+            border-radius: 16px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .about-section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+        }
+        
+        .section-title {
+            font-family: 'Merriweather', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #FACC15;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .section-content {
+            font-family: 'Lato', sans-serif;
+            font-size: 1.4rem;
+            line-height: 1.8;
+            color: #E5E7EB;
+            text-align: justify;
+        }
+        
+        .main-title {
+            font-family: 'Merriweather', serif;
+            font-size: 3.5rem;
+            text-align: center;
+            color: #F9FAFB;
+            margin-top: 40px;
+            margin-bottom: 10px;
+        }
+        
+        .rec {
+            width: 40%;
+            margin-left: 30%;
+            margin-right: 30%;
+            height: 10px;
+            border-radius: 20px;
+            background-color: #FACC15;
+            margin-bottom: 30px;
+        }
+        
+        @media (max-width: 2000px) {
+            .cell {
+                font-size: 1.3rem;
+                padding-right: 20px;
+                padding-left: 20px;
+            }
+            
+            .cell:hover {
+                border: white solid 3px;
+            }
+            
+            .about-container {
+                padding: 20px;
+            }
+            
+            .about-section {
+                padding: 25px;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .section-content {
+                font-size: 1.1rem;
+            }
+            
+            .main-title {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div class="cell"><span class="logo-font" style="text-decoration:underline">we</span><span style="font-style: italic; color:white">Direct</span></div>
+        <div class="cell" id="home">Home</div>
+        <div class="cell" id="dashboard">dashboard</div>
+        <div class="cell" id="contact">Contact</div>
+        <div class="cell" id="about">About</div>    
+        
+    </div>
+    
+    
+    <h1 class="main-title"><span class="logo-font" style="text-decoration:underline; color:#F9FAFB">we</span><span class="logo-font" style="font-style: italic; color:#3B82F6">Direct</span></h1>
+    <div class="rec"></div>
+    
+    <div class="about-container">
+        <!-- WHO ARE WE SECTION - EDIT CONTENT BETWEEN THE <p> TAGS BELOW -->
+        <div class="about-section">
+            <h2 class="section-title">What is WeDirect</h2>
+            <p class="section-content">
+                WeDirect is an innovative online learning platform dedicated to empowering students and professionals through accessible, high-quality education. We are a team of passionate educators, developers, and lifelong learners who believe that knowledge should be available to everyone, anywhere, at any time. Our platform brings together expert-curated courses across various disciplines, from web development and data science to digital marketing and engineering fundamentals. We strive to create an engaging, user-friendly learning environment where students can pursue their educational goals at their own pace.
+            </p>
+        </div>
+        
+        <!-- OUR VISION SECTION - EDIT CONTENT BETWEEN THE <p> TAGS BELOW -->
+        <div class="about-section">
+            <h2 class="section-title">Our Vision</h2>
+            <p class="section-content">
+                Our vision is to democratize education and make world-class learning opportunities accessible to every individual, regardless of their location or background. We envision a future where geographical boundaries and financial constraints no longer limit anyone's potential to learn and grow. Through cutting-edge technology and innovative teaching methodologies, we aim to revolutionize the way people acquire knowledge and skills. We believe in creating a global community of learners who support and inspire each other, fostering a culture of continuous improvement and lifelong learning that transcends traditional educational barriers.
+            </p>
+        </div>
+        
+        <!-- OUR GOAL SECTION - EDIT CONTENT BETWEEN THE <p> TAGS BELOW -->
+        <div class="about-section">
+            <h2 class="section-title">Our Goal</h2>
+            <p class="section-content">
+                Our primary goal is to provide comprehensive, engaging, and practical educational content that equips learners with real-world skills they can immediately apply in their careers and personal projects. We aim to bridge the gap between academic knowledge and industry requirements by offering courses designed by experts who understand current market demands. We are committed to maintaining the highest standards of educational quality while keeping our platform intuitive and accessible. Additionally, we strive to build a supportive learning community where students can collaborate, share experiences, and grow together. Our ultimate objective is to empower millions of learners worldwide to achieve their career aspirations and unlock their full potential.
+            </p>
+        </div>
+        
+    </div>
+    
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $("#home").click(function() {
+            window.location.href = "homePage.html";
+        });
+        $("#dashboard").click(function() {
+            let flag=localStorage.getItem("flag");
+            if(flag=="true"){
+            window.location.href = "student.html";
+            }
+            else{
+                alert("please login or sign up first");
+            }
+        });
+        $("#contact").click(function(){
+    window.location.href="contact.html"
+})
+    </script>
+</body>
+</html>
